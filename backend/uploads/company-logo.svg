@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="45%" stop-color="#0c8ee6"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    
+    <linearGradient id="bgShine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    
+    <!-- Cube faces -->
+    <linearGradient id="topFace" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="leftFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    
+    <!-- Lightning / speed accent -->
+    <linearGradient id="bolt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="textDepth">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#075985" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+  
+  <!-- Rounded square background -->
+  <rect width="512" height="512" rx="108" ry="108" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="108" ry="108" fill="url(#bgShine)"/>
+  
+  <!-- Outer subtle ring -->
+  <rect x="18" y="18" width="476" height="476" rx="96" ry="96" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="3"/>
+  
+  <!-- ========== Main 3D Box Group ========== -->
+  <g transform="translate(256, 210)" filter="url(#softShadow)">
+    
+    <!-- Floating small boxes (depth) -->
+    <g opacity="0.55" transform="translate(-95, -55) scale(0.45)">
+      <path d="M0,-40 L50,-15 L0,10 L-50,-15 Z" fill="#e0f2fe"/>
+      <path d="M-50,-15 L0,10 L0,55 L-50,30 Z" fill="#7dd3fc"/>
+      <path d="M50,-15 L0,10 L0,55 L50,30 Z" fill="#0284c7"/>
+    </g>
+    <g opacity="0.45" transform="translate(100, -48) scale(0.38)">
+      <path d="M0,-40 L50,-15 L0,10 L-50,-15 Z" fill="#f0f9ff"/>
+      <path d="M-50,-15 L0,10 L0,55 L-50,30 Z" fill="#bae6fd"/>
+      <path d="M50,-15 L0,10 L0,55 L50,30 Z" fill="#0ea5e9"/>
+    </g>
+    
+    <!-- Main large isometric box -->
+    <!-- Top -->
+    <path d="M0,-70 L90,-22 L0,26 L-90,-22 Z" fill="url(#topFace)"/>
+    <!-- Left -->
+    <path d="M-90,-22 L0,26 L0,110 L-90,62 Z" fill="url(#leftFace)"/>
+    <!-- Right -->
+    <path d="M90,-22 L0,26 L0,110 L90,62 Z" fill="url(#rightFace)"/>
+    
+    <!-- Inner opening (hollow box feel) -->
+    <path d="M-38,5 L0,26 L38,5 L0,-16 Z" fill="#0c4a6e" opacity="0.25"/>
+    
+    <!-- White edge highlights -->
+    <path d="M0,-70 L90,-22 L0,26 L-90,-22 Z" fill="none" stroke="#fff" stroke-width="2.5" opacity="0.55"/>
+    <path d="M-90,-22 L0,26" stroke="#fff" stroke-width="1.5" opacity="0.3"/>
+    <path d="M90,-22 L0,26" stroke="#fff" stroke-width="1.5" opacity="0.2"/>
+    
+    <!-- Speed lines / motion -->
+    <g stroke="#ffffff" stroke-linecap="round" opacity="0.55">
+      <line x1="-130" y1="20" x2="-105" y2="20" stroke-width="5"/>
+      <line x1="-125" y1="38" x2="-95" y2="38" stroke-width="4"/>
+      <line x1="-118" y1="55" x2="-100" y2="55" stroke-width="3"/>
+    </g>
+  </g>
+  
+  <!-- ========== Golden Lightning Bolt (سريع) ========== -->
+  <g transform="translate(256, 195)" filter="url(#glow)">
+    <path d="M12,-55 L-8,-5 L8,-5 L-18,55 L12,5 L-6,5 Z" 
+          fill="url(#bolt)" 
+          stroke="#fef9c3" 
+          stroke-width="2"
+          stroke-linejoin="round"/>
+  </g>
+  
+  <!-- ========== Text Area ========== -->
+  <g filter="url(#textDepth)">
+    <!-- White pill behind text for contrast -->
+    <rect x="96" y="355" width="320" height="78" rx="39" fill="#0c4a6e" opacity="0.35"/>
+    
+    <!-- Arabic text -->
+    <text 
+      x="256" 
+      y="410" 
+      text-anchor="middle" 
+      font-family="Tahoma, 'Segoe UI', Arial, sans-serif"
+      font-size="58" 
+      font-weight="700"
+      fill="#ffffff"
+      letter-spacing="6"
+      direction="rtl"
+    >حل سريع</text>
+  </g>
+  
+  <!-- Bottom accent line -->
+  <rect x="180" y="455" width="152" height="6" rx="3" fill="#facc15" opacity="0.85"/>
+</svg>
